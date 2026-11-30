@@ -1,0 +1,167 @@
+
+
+# 1. Bật cụm Cassandra
+docker compose start
+
+# 2. Kiểm tra trạng thái cụm 3 node (UN = Up/Normal)
+docker exec -it cassandra1 nodetool status
+
+# 3. Mở cqlsh trên node 1
+docker exec -it cassandra1 cqlsh
+
+# 4. Thoát khỏi cqlsh
+exit;
+
+
+# 1. Tạo Keyspace bdsp (RF = 3) và chuyển vào sử dụng
+CREATE KEYSPACE IF NOT EXISTS bdsp WITH replication = {'class': 'NetworkTopologyStrategy', 'datacenter1': 3};
+USE bdsp;
+
+# 2. Tạo bảng ratings_by_user
+CREATE TABLE IF NOT EXISTS ratings_by_user (
+  user_id int,
+  rating_time bigint,
+  movie_id int,
+  rating float,
+  PRIMARY KEY ((user_id), rating_time, movie_id)
+) WITH CLUSTERING ORDER BY (rating_time DESC);
+
+# 3. Chèn 4 dòng dữ liệu mẫu
+INSERT INTO ratings_by_user (user_id, rating_time, movie_id, rating) VALUES (1, 1700000001, 101, 4.0);
+INSERT INTO ratings_by_user (user_id, rating_time, movie_id, rating) VALUES (1, 1700000002, 205, 5.0);
+INSERT INTO ratings_by_user (user_id, rating_time, movie_id, rating) VALUES (1, 1700000003, 330, 3.5);
+INSERT INTO ratings_by_user (user_id, rating_time, movie_id, rating) VALUES (2, 1700000004, 101, 4.5);
+
+# 4. Truy vấn lấy 20 đánh giá mới nhất của User 1
+SELECT * FROM ratings_by_user WHERE user_id = 1 LIMIT 20;
+
+# 5. Truy vấn theo movie_id = 101 (Báo lỗi do thiếu partition key user_id)
+SELECT * FROM ratings_by_user WHERE movie_id = 101;
+
+# 6. Truy vấn theo movie_id = 101 kèm ALLOW FILTERING
+SELECT * FROM ratings_by_user WHERE movie_id = 101 ALLOW FILTERING;
+
+# 7. Tạo bảng ratings_by_movie và chèn dữ liệu
+CREATE TABLE IF NOT EXISTS ratings_by_movie (
+  movie_id int,
+  rating_time bigint,
+  user_id int,
+  rating float,
+  PRIMARY KEY ((movie_id), rating_time, user_id)
+) WITH CLUSTERING ORDER BY (rating_time DESC);
+
+INSERT INTO ratings_by_movie (user_id, rating_time, movie_id, rating) VALUES (1, 1700000001, 101, 4.0);
+INSERT INTO ratings_by_movie (user_id, rating_time, movie_id, rating) VALUES (1, 1700000002, 205, 5.0);
+INSERT INTO ratings_by_movie (user_id, rating_time, movie_id, rating) VALUES (1, 1700000003, 330, 3.5);
+INSERT INTO ratings_by_movie (user_id, rating_time, movie_id, rating) VALUES (2, 1700000004, 101, 4.5);
+
+# 8. Truy vấn theo movie_id = 101 trên bảng ratings_by_movie (Chạy thành công)
+SELECT * FROM ratings_by_movie WHERE movie_id = 101;
+
+
+# 1. Tạo bảng account và chèn dữ liệu (trong cqlsh)
+USE bdsp;
+CREATE TABLE IF NOT EXISTS account (
+  account_id text PRIMARY KEY,
+  balance int
+);
+INSERT INTO account (account_id, balance) VALUES ('A001', 1000);
+
+# 2. Thực nghiệm A (3/3 node sống - chạy trong cqlsh)
+CONSISTENCY ONE;
+SELECT * FROM account WHERE account_id = 'A001';
+UPDATE account SET balance = 1001 WHERE account_id = 'A001';
+
+CONSISTENCY QUORUM;
+SELECT * FROM account WHERE account_id = 'A001';
+UPDATE account SET balance = 1002 WHERE account_id = 'A001';
+
+CONSISTENCY ALL;
+SELECT * FROM account WHERE account_id = 'A001';
+UPDATE account SET balance = 1003 WHERE account_id = 'A001';
+
+# 3. Thực nghiệm B (Tắt node 3 - chạy ở Terminal ngoài)
+docker stop cassandra3
+docker exec -it cassandra1 nodetool status
+
+# 4. Kiểm tra các mức trong Thực nghiệm B (trong cqlsh)
+USE bdsp;
+CONSISTENCY ONE;
+SELECT * FROM account WHERE account_id = 'A001';
+
+CONSISTENCY QUORUM;
+SELECT * FROM account WHERE account_id = 'A001';
+
+CONSISTENCY ALL;
+SELECT * FROM account WHERE account_id = 'A001';
+
+# 5. Thực nghiệm C (Tắt tiếp node 2 - chạy ở Terminal ngoài)
+docker stop cassandra2
+docker exec -it cassandra1 nodetool status
+
+# 6. Kiểm tra các mức trong Thực nghiệm C (trong cqlsh)
+USE bdsp;
+CONSISTENCY ONE;
+SELECT * FROM account WHERE account_id = 'A001';
+
+CONSISTENCY QUORUM;
+SELECT * FROM account WHERE account_id = 'A001';
+
+CONSISTENCY ALL;
+SELECT * FROM account WHERE account_id = 'A001';
+
+# 7. Khởi động lại cụm về bình thường (chạy ở Terminal ngoài)
+docker start cassandra2 cassandra3
+docker exec -it cassandra1 nodetool status
+
+USE bdsp;
+
+# Bảng 1: Lấy 50 đơn hàng gần nhất của user
+CREATE TABLE IF NOT EXISTS orders_by_user (
+    user_id uuid,
+    order_time timestamp,
+    order_id uuid,
+    total_amount decimal,
+    order_status text,
+    shipping_address text,
+    PRIMARY KEY ((user_id), order_time, order_id)
+) WITH CLUSTERING ORDER BY (order_time DESC, order_id ASC);
+
+# Bảng 2: Lấy tất cả mặt hàng trong 1 đơn hàng
+CREATE TABLE IF NOT EXISTS order_items_by_order (
+    order_id uuid,
+    item_id uuid,
+    product_id uuid,
+    product_name text,
+    quantity int,
+    unit_price decimal,
+    PRIMARY KEY ((order_id), item_id)
+);
+
+# Bảng 3: Lấy 100 đơn hàng gần nhất chứa sản phẩm
+CREATE TABLE IF NOT EXISTS orders_by_product (
+    product_id uuid,
+    order_time timestamp,
+    order_id uuid,
+    user_id uuid,
+    quantity int,
+    unit_price decimal,
+    PRIMARY KEY ((product_id), order_time, order_id)
+) WITH CLUSTERING ORDER BY (order_time DESC, order_id ASC);
+
+
+
+
+# Tắt cụm khi dùng xong
+docker compose stop
+
+# Bật lại cụm khi cần dùng tiếp
+docker compose start
+
+
+
+# Cách 1: Xóa sạch toàn bộ bảng và dữ liệu (Giữ nguyên cụm 3 node Docker - Khuyên dùng)
+docker exec cassandra1 cqlsh -e "DROP KEYSPACE IF EXISTS bdsp;"
+
+# Cách 2: Xóa sạch cả cụm container và toàn bộ ổ đĩa về số 0
+docker compose down -v

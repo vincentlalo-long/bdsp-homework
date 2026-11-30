@@ -1,0 +1,36 @@
+# OS / Editor / Temp / Cache
+.DS_Store
+Thumbs.db
+*.tmp
+~$*
+__pycache__/
+*.py[cod]
+.licenses/
+
+# Archives
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Heavy / Raw Data Files
+*.parquet
+Assignment1/bible+shakes.nopunc
+Assignment1/ecoli.fa
+Assignment3/ml-latest-small/
+Assignment3/*.csv
+Assignment3/configdb/
+Assignment3/db/
+
+# Generated Reports & Images (Assignments 1-4 outside tracked A4 project)
+Assignment1/BT1-*.docx
+Assignment2/extracted_images/
+Assignment2/HW2_Report.docx
+Assignment2/HW2_Report.pdf
+Assignment2/script.docx
+Assignment3/report/images/
+Assignment3/report/*.docx
+Assignment3/report/*.html
+Assignment3/report/*.pdf
+Assignment4/IT4931_HW4_Report_*.pdf
