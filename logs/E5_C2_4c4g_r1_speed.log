@@ -1,13 +1,13 @@
 WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/11/22 07:00:09 WARN Utils: Your hostname, longPc, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
-26/11/22 07:00:09 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/11/23 05:46:54 WARN Utils: Your hostname, longPc, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/11/23 05:46:54 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
 :: loading settings :: url = jar:file:/home/longd/.local/lib/python3.14/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
 Ivy Default Cache set to: /home/longd/.ivy2.5.2/cache
 The jars for the packages stored in: /home/longd/.ivy2.5.2/jars
 org.apache.spark#spark-sql-kafka-0-10_2.13 added as a dependency
 org.postgresql#postgresql added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-fb8ce6b9-6834-40d3-bc41-afa40f978a77;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-c7a2e4d5-d4a1-49d4-93f5-08d8bc1a9c49;1.0
 	confs: [default]
 	found org.apache.spark#spark-sql-kafka-0-10_2.13;4.3.0 in central
 	found org.apache.spark#spark-token-provider-kafka-0-10_2.13;4.3.0 in central
@@ -22,7 +22,7 @@ org.postgresql#postgresql added as a dependency
 	found org.apache.commons#commons-pool2;2.13.1 in central
 	found org.postgresql#postgresql;42.7.4 in central
 	found org.checkerframework#checker-qual;3.42.0 in central
-:: resolution report :: resolve 445ms :: artifacts dl 16ms
+:: resolution report :: resolve 459ms :: artifacts dl 17ms
 	:: modules in use:
 	at.yawk.lz4#lz4-java;1.11.0 from central in [default]
 	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
@@ -43,45 +43,62 @@ org.postgresql#postgresql added as a dependency
 	---------------------------------------------------------------------
 	|      default     |   13  |   0   |   0   |   0   ||   13  |   0   |
 	---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-fb8ce6b9-6834-40d3-bc41-afa40f978a77
+:: retrieving :: org.apache.spark#spark-submit-parent-c7a2e4d5-d4a1-49d4-93f5-08d8bc1a9c49
 	confs: [default]
 	0 artifacts copied, 13 already retrieved (0kB/11ms)
-26/11/22 07:00:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/23 05:46:55 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
 /home/longd/.local/lib/python3.14/site-packages/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
   require_minimum_pandas_version()
-26/11/22 07:00:15 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/11/23 05:47:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
 [speed_layer] started (cores=4, mem=4g, trigger=500ms, shuffle=4, mode=batch)
-26/11/22 07:00:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 2699 milliseconds
-[Stage 2:>                                                          (0 + 1) / 1]                                                                                26/11/22 07:00:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 1646 milliseconds
-26/11/22 07:00:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 765 milliseconds
-26/11/22 07:00:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 627 milliseconds
-26/11/22 07:00:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 528 milliseconds
-26/11/22 07:00:22 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 505 milliseconds
-26/11/22 07:00:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 556 milliseconds
-26/11/22 07:00:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 645 milliseconds
-26/11/22 07:00:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 532 milliseconds
-26/11/22 07:00:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 514 milliseconds
-26/11/22 07:00:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 572 milliseconds
-26/11/22 07:00:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 620 milliseconds
-26/11/22 07:00:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 588 milliseconds
-26/11/22 07:01:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 683 milliseconds
-26/11/22 07:01:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 733 milliseconds
-26/11/22 07:01:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 709 milliseconds
-26/11/22 07:01:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 616 milliseconds
-26/11/22 07:01:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 524 milliseconds
-26/11/22 07:01:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 568 milliseconds
-26/11/22 07:01:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 514 milliseconds
-26/11/22 07:01:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 569 milliseconds
-26/11/22 07:02:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 574 milliseconds
-26/11/22 07:02:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 542 milliseconds
-26/11/22 07:02:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 510 milliseconds
-26/11/22 07:02:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 554 milliseconds
-26/11/22 07:02:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 537 milliseconds
-26/11/22 07:02:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 508 milliseconds
-26/11/22 07:02:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 926 milliseconds
-26/11/22 07:02:19 WARN DAGScheduler: Failed to cancel job group 16844f7f-d5ef-4ee3-a6d8-363b514d7e01. Cannot find active jobs for it.
-26/11/22 07:02:19 WARN DAGScheduler: Failed to cancel job group 16844f7f-d5ef-4ee3-a6d8-363b514d7e01. Cannot find active jobs for it.
+26/11/23 05:47:03 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 2884 milliseconds
+[Stage 2:>                                                          (0 + 1) / 1]                                                                                26/11/23 05:47:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 1655 milliseconds
+26/11/23 05:47:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 772 milliseconds
+26/11/23 05:47:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 637 milliseconds
+26/11/23 05:47:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 550 milliseconds
+26/11/23 05:47:07 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 504 milliseconds
+26/11/23 05:47:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 503 milliseconds
+26/11/23 05:47:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 505 milliseconds
+26/11/23 05:47:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 527 milliseconds
+26/11/23 05:47:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 522 milliseconds
+26/11/23 05:47:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 575 milliseconds
+26/11/23 05:47:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 528 milliseconds
+26/11/23 05:47:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 606 milliseconds
+26/11/23 05:47:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 785 milliseconds
+26/11/23 05:47:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 549 milliseconds
+26/11/23 05:47:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 510 milliseconds
+26/11/23 05:47:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 521 milliseconds
+26/11/23 05:47:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 521 milliseconds
+26/11/23 05:47:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 567 milliseconds
+26/11/23 05:47:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 723 milliseconds
+26/11/23 05:47:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 632 milliseconds
+26/11/23 05:47:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 515 milliseconds
+26/11/23 05:47:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 529 milliseconds
+26/11/23 05:47:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 523 milliseconds
+26/11/23 05:47:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 625 milliseconds
+26/11/23 05:47:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 732 milliseconds
+26/11/23 05:47:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 759 milliseconds
+26/11/23 05:47:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 513 milliseconds
+26/11/23 05:48:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 564 milliseconds
+26/11/23 05:48:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 549 milliseconds
+26/11/23 05:48:17 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 530 milliseconds
+26/11/23 05:48:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 536 milliseconds
+26/11/23 05:48:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 579 milliseconds
+26/11/23 05:48:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 560 milliseconds
+26/11/23 05:48:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 603 milliseconds
+26/11/23 05:48:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 511 milliseconds
+26/11/23 05:48:33 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 501 milliseconds
+26/11/23 05:48:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 536 milliseconds
+26/11/23 05:48:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 645 milliseconds
+26/11/23 05:48:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 662 milliseconds
+26/11/23 05:48:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 625 milliseconds
+26/11/23 05:48:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 625 milliseconds
+26/11/23 05:48:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 596 milliseconds
+26/11/23 05:48:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 610 milliseconds
+26/11/23 05:49:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 500 milliseconds, but spent 915 milliseconds
+26/11/23 05:49:04 WARN DAGScheduler: Failed to cancel job group dd6d97aa-af6a-428b-9140-6185dd263e48. Cannot find active jobs for it.
+26/11/23 05:49:04 WARN DAGScheduler: Failed to cancel job group dd6d97aa-af6a-428b-9140-6185dd263e48. Cannot find active jobs for it.
 [speed_layer] stopped

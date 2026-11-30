@@ -67,18 +67,18 @@ Hai phương án A và B được chạy tuần tự trên cùng tập dữ li�
 
 ## 4. Kết quả Thực nghiệm (E1 – E5)
 
-| Thí nghiệm / Cấu hình | Lượt | Input (ev/s) | Steady Thr (ev/s) | Freshness p50 (ms) | Freshness p95 (ms) | Avg / Max Backlog | Avg App CPU (%) | Avg App RAM (MB) | Q1 p95 (ms) | Sai lệch GT |
+| Thí nghiệm / Cấu hình | Lượt | Input (ev/s) | Steady Thr (ev/s) | Freshness p50 (ms) | Freshness p95 (ms) | Avg / Max Backlog | Avg / Peak App CPU (%) | Avg / Peak App RAM (MB) | Q1 / Q2 p95 (ms) | Sai lệch GT |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| E1 – Batch-only (2c/2g) | 2 | 20.01 | 17.80 | 16,272.8 | 31,249.4 | 374.4 / 668 | 27.5% | 962.2 | 1.00 | 0 / True |
-| E1 – Lambda (2c/2g) | 2 | 20.01 | 20.03 | 1,450.0 | 2,264.4 | 25.1 / 51.5 | 42.4% | 2,121.4 | 1.01 | 0 / True |
-| E2 – Batch-only (2c/2g) | 2 | 100.01 | 88.67 | 16,798.4 | 31,601.2 | 1,911.4 / 3,341.5 | 29.7% | 997.3 | 1.04 | 0 / True |
-| E2 – Lambda Baseline | 2 | 100.01 | 100.15 | 1,352.3 | 2,278.6 | 126.6 / 277.5 | 48.5% | 2,244.5 | 2.27 | 0 / True |
-| E3 – Lambda Fault (30s) | 1 | 100.01 | 100.16 | 2,145.5 | 27,754.0 | 729.8 / 3,279 | 79.6% | 1,621.5 | 1.77 | 0 / True |
-| E4 – Lambda Tuned | 2 | 100.01 | 100.16 | 646.8 | 886.6 | 47.0 / 288.5 | 82.4% | 2,092.6 | 2.08 | 0 / True |
-| E5 – C1 (2c/2g @ 1k ev/s) | 2 | 1,000.00 | 1,001.51 | 444.6 | 809.0 | 373.5 / 2,975.5 | 107.6% | 2,377.8 | 13.66 | 0 / True |
-| E5 – C2 (4c/4g @ 1k ev/s) | 2 | 1,000.00 | 999.01 | 467.6 | 809.0 | 364.4 / 3,079 | 110.7% | 2,577.7 | 13.60 | 0 / True |
+| E1 – Batch-only (2c/2g) | 2 | 20.01 | 17.80 | 16,272.8 | 31,249.4 | 374.4 / 668 | 27.5 / 403.1 | 962 / 1,228 | 1.00 / 0.88 | 0 / True |
+| E1 – Lambda (2c/2g) | 2 | 20.01 | 20.03 | 1,450.0 | 2,264.4 | 25.1 / 51.5 | 42.4 / 377.4 | 2,121 / 2,382 | 1.01 / 0.94 | 0 / True |
+| E2 – Batch-only (2c/2g) | 2 | 100.01 | 88.67 | 16,798.4 | 31,601.2 | 1,911.4 / 3,341.5 | 29.7 / 455.3 | 997 / 1,262 | 1.04 / 0.92 | 0 / True |
+| E2 – Lambda Baseline | 2 | 100.01 | 100.15 | 1,352.3 | 2,278.6 | 126.6 / 277.5 | 48.5 / 385.5 | 2,245 / 2,401 | 2.27 / 2.05 | 0 / True |
+| E3 – Lambda Fault (30s) | 1 | 100.01 | 100.16 | 2,145.5 | 27,754.0 | 729.8 / 3,279 | 79.6 / 488.6 | 1,622 / 2,148 | 1.77 / 1.49 | 0 / True |
+| E4 – Lambda Tuned | 2 | 100.01 | 100.16 | 646.8 | 886.6 | 47.0 / 288.5 | 82.4 / 383.2 | 2,093 / 2,297 | 2.08 / 1.76 | 0 / True |
+| E5 – C1 (2c/2g @ 1k ev/s) | 2 | 1,000.00 | 1,001.51 | 444.6 | 809.0 | 373.5 / 2,975.5 | 107.6 / 482.5 | 2,378 / 2,861 | 13.66 / 13.64 | 0 / True |
+| E5 – C2 (4c/4g @ 1k ev/s) | 2 | 1,000.00 | 999.01 | 467.6 | 809.0 | 364.4 / 3,079 | 110.7 / 680.5 | 2,578 / 2,927 | 13.60 / 13.28 | 0 / True |
 
-*Bảng 1: Tổng hợp kết quả trung bình các lượt thực nghiệm E1–E5. Tất cả 15 lượt chạy đạt `count_diff = 0`, `sum_diff_cents = 0` và `category_mismatches = 0` sau khi hoàn tất drain.*
+*Bảng 1: Tổng hợp kết quả trung bình các lượt thực nghiệm E1–E5 (Peak CPU tính theo tổng % các lõi tiến trình ứng dụng, CPU toàn hệ thống đạt 3.1–17.5% TB / 24.4–55.4% đỉnh). Tất cả 15 lượt chạy đạt `count_diff = 0`, `sum_diff_cents = 0` và `category_mismatches = 0` sau khi hoàn tất drain.*
 
 ![Hình 2: So sánh p95 freshness giữa Batch-only và Lambda theo mức tải E1 và E2](../metrics/charts/chart1_freshness_p95.png)
 *Hình 2 (Biểu đồ 1): So sánh p95 freshness giữa Batch-only và Lambda theo mức tải E1 (20 ev/s) và E2 (100 ev/s).*
@@ -86,8 +86,8 @@ Hai phương án A và B được chạy tuần tự trên cùng tập dữ li�
 ![Hình 3: Diễn biến throughput và backlog trong thực nghiệm E3](../metrics/charts/chart2_throughput_backlog_e3.png)
 *Hình 3 (Biểu đồ 2): Diễn biến throughput và backlog trong thực nghiệm E3 (dừng Speed Layer 30s tại +40s và khôi phục từ checkpoint).*
 
-* **So sánh E1 & E2 (Batch-only vs. Lambda)**: Ở Batch-only, `freshness p95` đạt 31.25 s (E1) và 31.60 s (E2), đồng thời 38–40/120 mẫu cuối pha phát phải chờ sang chu kỳ drain kế tiếp (`unseen_during_emission = 38–40`). Lambda rút ngắn `p95 freshness` khoảng 13.8 lần xuống còn 2.26 s (E1) và 2.28 s (E2), bám sát tốc độ phát 100.15 ev/s với backlog trung bình chỉ 126.6 sự kiện. Đổi lại, Lambda tiêu tốn RAM ứng dụng gấp 2.20–2.25 lần (2,121–2,245 MB so với 962–997 MB) và CPU gấp 1.54–1.63 lần (42.4–48.5% so với 27.5–29.7%) do duy trì đồng thời hai Spark JVM. Thời gian chạy Batch mỗi 30s ở trạng thái ổn định là 1.49–2.83 s (lượt đầu khởi động JVM 4.24–5.05 s), còn truy vấn Q1/Q2 p95 trên PostgreSQL luôn dưới 2.4 ms.
-* **Phân tích E3 (Fault Injection & Checkpoint Recovery)**: Khi dừng `speed_layer` từ +40.0s đến +70.6s, backlog tăng tuyến tính lên 1,550 sự kiện trước khi Batch Layer chạy chu kỳ tại `t ≈ 53s` và kéo backlog tạm giảm về ~260. Điều này chứng minh nhánh Batch vẫn bảo vệ dữ liệu phục vụ ngay cả khi nhánh Speed ngưng hoạt động. Sau đó backlog đạt đỉnh 3,279 sự kiện tại `t = 83.1s` trong lúc Spark JVM khởi động lại từ checkpoint, rồi bứt tốc xử lý 4,298 sự kiện trong micro-batch khôi phục (`throughput > 1,600 ev/s`) để đưa hệ thống về trạng thái cân bằng với 0 bản ghi trùng lặp hoặc thất thoát.
+* **So sánh E1 & E2 (Batch-only vs. Lambda)**: Ở Batch-only, `freshness p95` đạt 31.25 s (E1) và 31.60 s (E2), đồng thời 38–40/120 mẫu cuối pha phát phải chờ sang chu kỳ drain kế tiếp (`unseen_during_emission = 38–40`). Lambda rút ngắn `p95 freshness` khoảng 13.8 lần xuống còn 2.26 s (E1) và 2.28 s (E2), bám sát tốc độ phát 100.15 ev/s với backlog trung bình chỉ 126.6 sự kiện. Đổi lại, Lambda tiêu tốn RAM ứng dụng trung bình gấp 2.20–2.25 lần (2,121–2,245 MB so với 962–997 MB; đỉnh 2,382–2,401 MB so với 1,228–1,262 MB) và CPU trung bình gấp 1.54–1.63 lần (42.4–48.5% so với 27.5–29.7%; đỉnh 377–455% khi chạy Batch) do duy trì đồng thời hai Spark JVM. Thời gian chạy Batch mỗi 30s ở trạng thái ổn định là 1.49–2.83 s (lượt đầu khởi động JVM 4.24–5.05 s), còn truy vấn Q1/Q2 p95 trên PostgreSQL ở mức 0.88–2.27 ms (E1–E4).
+* **Phân tích E3 (Fault Injection & Checkpoint Recovery)**: Khi dừng `speed_layer` từ +40.0s đến +70.6s, backlog tăng tuyến tính lên 1,545 sự kiện trước khi Batch Layer chạy chu kỳ tại `t ≈ 52.9s` và kéo backlog tạm giảm về 257. Điều này chứng minh nhánh Batch vẫn bảo vệ dữ liệu phục vụ ngay cả khi nhánh Speed ngưng hoạt động. Sau đó backlog đạt đỉnh 3,279 sự kiện tại `t = 83.1s` trong lúc Spark JVM khởi động lại từ checkpoint, rồi bứt tốc xử lý 4,298 sự kiện trong micro-batch khôi phục (`throughput > 1,600 ev/s`) để đưa hệ thống về trạng thái cân bằng với 0 bản ghi trùng lặp hoặc thất thoát.
 
 ## 5. Phân tích Nút thắt, Cải tiến (E4) và Khả năng Mở rộng (E5)
 
@@ -104,7 +104,7 @@ Hai phương án A và B được chạy tuần tự trên cùng tập dữ li�
 *Hình 5 (Biểu đồ 4): Đánh giá Scale-up E5 giữa C1 (2c/2GB) và C2 (4c/4GB) ở mức tải 10× (1,000 events/s).*
 
 ### 5.2 Đánh giá Scale-up (E5: C1 `2c/2GB` vs. C2 `4c/4GB`)
-Do mức tải 100 ev/s của E2 chưa gây bão hòa 2 cores, thí nghiệm E5 tăng tốc độ phát lên 1,000 events/s × 120s (120,000 sự kiện/lượt, gấp 10 lần E2). Kết quả (Hình 5) cho thấy cả C1 và C2 đều bám kịp tốc độ phát (1,001.5 eps so với 999.0 eps), `freshness p95` tương đương nhau (809.0 ms), CPU ứng dụng lần lượt ở mức 107.6% và 110.7%, còn RAM tăng từ 2,377.8 MB lên 2,577.7 MB.
+Do mức tải 100 ev/s của E2 chưa gây bão hòa 2 cores, thí nghiệm E5 tăng tốc độ phát lên 1,000 events/s × 120s (120,000 sự kiện/lượt, gấp 10 lần E2). Kết quả (Hình 5) cho thấy cả C1 và C2 đều bám kịp tốc độ phát (1,001.5 eps so với 999.0 eps), `freshness p95` tương đương nhau (809.0 ms), CPU ứng dụng trung bình ở mức 107.6% và 110.7% (đỉnh đạt 482.5% trên C1 và 680.5% trên C2 khi tận dụng 4 lõi chạy Batch), còn RAM tăng từ 2,377.8 MB lên 2,577.7 MB (đỉnh 2,861–2,927 MB) và độ trễ Q1/Q2 p95 đạt 13.28–13.66 ms do `speed_events` phình lớn giữa các chu kỳ Batch.
 
 Chỉ số quan sát `S = 0.998` (`E = 49.9%`) không thể suy diễn là năng lực mở rộng tuyến tính vì hai giới hạn kiến trúc:
 

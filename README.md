@@ -27,7 +27,9 @@ Experimental comparison of **Option A (Batch-only)** vs. **Option B (Lambda: Bat
 │   ├── run_experiments.py      # Orchestrator for E1–E5 with clean state resets
 │   ├── analyze_metrics.py      # Builds summary_runs.csv and prints batch/speed breakdowns
 │   ├── make_diagram.py         # Generates report/architecture_diagram.png
+│   ├── make_proof_images.py    # Renders terminal proof screenshots for report appendix
 │   └── plot_charts.py          # Generates summary_aggregated.csv and Charts 1–4
+├── logs/                       # Captured per-run component execution logs (E1–E5)
 ├── metrics/
 │   ├── summary_runs.csv        # All 15 individual run summaries (E1–E5)
 │   ├── summary_aggregated.csv  # Aggregated means by experimental condition
@@ -38,7 +40,8 @@ Experimental comparison of **Option A (Batch-only)** vs. **Option B (Lambda: Bat
     ├── architecture_diagram.png
     ├── generate_report_pdf.py
     ├── HW4_Report.md
-    └── HW4_Report.pdf          # Final 5-page report
+    ├── HW4_Report.pdf          # Final 4-page report + 1-page appendix
+    └── proof/                  # Rendered Docker/Kafka/PG & log proof PNGs
 ```
 
 ---
@@ -100,6 +103,34 @@ PYTHONPATH=src python3 src/batch_layer.py --cores 2 --memory 2g --interval 30 &
 PYTHONPATH=src python3 src/speed_layer.py --cores 2 --memory 2g --trigger-ms 500 --shuffle-partitions 4 &
 PYTHONPATH=src python3 src/producer.py --phases 100:120
 ```
+
+### Running Manually with Independent Terminals (with Metrics Recording)
+If you want to observe each component in separate terminal windows and collect metrics for `analyze_metrics.py`:
+
+1. **Step 0 (Clean State):**
+   ```bash
+   PYTHONPATH=src python3 src/run_experiments.py --reset
+   ```
+2. **Terminal 1 (Raw Consumer):**
+   ```bash
+   PYTHONPATH=src python3 src/raw_consumer.py
+   ```
+3. **Terminal 2 (Batch Layer):**
+   ```bash
+   PYTHONPATH=src python3 src/batch_layer.py --cores 2 --memory 2g --interval 30
+   ```
+4. **Terminal 3 (Speed Layer - Lambda only):**
+   ```bash
+   PYTHONPATH=src python3 src/speed_layer.py --cores 2 --memory 2g --trigger-ms 2000 --shuffle-partitions 200
+   ```
+5. **Terminal 4 (Observer & Metrics Logger):**
+   ```bash
+   PYTHONPATH=src python3 src/monitor.py --run-id E1_batch_r1 --out-dir metrics/raw
+   ```
+6. **Terminal 5 (Traffic Producer):**
+   ```bash
+   PYTHONPATH=src python3 src/producer.py --phases 20:120
+   ```
 
 ---
 

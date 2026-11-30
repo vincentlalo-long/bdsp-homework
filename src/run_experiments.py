@@ -228,6 +228,18 @@ def main() -> None:
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--suite", choices=["e1", "e2", "e3", "e4", "e5", "baseline", "all"], default=None)
     parser.add_argument("--probe", default="", help="Run quick probe e.g. '1000:20:2:2g'")
+    parser.add_argument("--run-id", default="", help="Custom run identifier for ad-hoc experiment")
+    parser.add_argument("--mode", choices=["batch", "lambda"], default="lambda", help="Pipeline mode (batch or lambda)")
+    parser.add_argument("--phases", default="", help="Workload phases, e.g. '100:120' or '20:40,150:40,20:40'")
+    parser.add_argument("--cores", type=int, default=2, help="Spark local[cores]")
+    parser.add_argument("--memory", default="2g", help="Spark driver memory, e.g. 2g or 4g")
+    parser.add_argument("--batch-interval", type=float, default=30.0, help="Batch period in seconds")
+    parser.add_argument("--trigger-ms", type=int, default=2000, help="Speed layer trigger interval in ms")
+    parser.add_argument("--shuffle-partitions", type=int, default=200, help="Speed layer shuffle partitions")
+    parser.add_argument("--max-offsets", type=int, default=0, help="maxOffsetsPerTrigger for speed layer")
+    parser.add_argument("--write-mode", choices=["row", "batch"], default="batch", help="PostgreSQL upsert mode")
+    parser.add_argument("--warmup-sec", type=float, default=20.0, help="Warm-up seconds")
+    parser.add_argument("--drain-timeout", type=float, default=55.0, help="Max drain wait in seconds")
     args = parser.parse_args()
 
     if args.probe:
@@ -267,6 +279,24 @@ def main() -> None:
             write_mode="row",
             warmup_sec=5.0,
             drain_timeout=25.0,
+        )
+        return
+
+    if args.phases:
+        custom_id = args.run_id or f"custom_{args.mode}_{int(time.time())}"
+        run_single_experiment(
+            run_id=custom_id,
+            mode=args.mode,
+            phases=args.phases,
+            cores=args.cores,
+            memory=args.memory,
+            batch_interval=args.batch_interval,
+            trigger_ms=args.trigger_ms,
+            shuffle_partitions=args.shuffle_partitions,
+            max_offsets=args.max_offsets,
+            write_mode=args.write_mode,
+            warmup_sec=args.warmup_sec,
+            drain_timeout=args.drain_timeout,
         )
         return
 
